@@ -269,6 +269,7 @@
         "nitro-core": "catalog:",
         "nitro-ui-layout": "workspace:*",
         "nitro-ui-runtime": "workspace:*",
+        "nitro-ui-web": "workspace:*",
         "react": "19.3.0",
         "react-reconciler": "0.34.0",
       },

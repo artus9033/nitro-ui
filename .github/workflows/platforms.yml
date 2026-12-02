@@ -199,6 +199,15 @@ jobs:
         if: runner.os == 'macOS'
         run: bun .github/scripts/build-ipa.ts "$APP" "$RUNNER_TEMP/StarterApp.ipa"
 
+      - name: Bundle the new app for the web
+        if: runner.os == 'Linux'
+        working-directory: ${{ env.APP }}
+        run: bun run nitro-ui bundle --platform web --output "$RUNNER_TEMP/StarterWeb" --release
+
+      - name: Load the new app in Chrome
+        if: runner.os == 'Linux'
+        run: bun .github/scripts/web-smoke.ts "$RUNNER_TEMP/StarterWeb" NitroUI
+
   # Windows runs the example and a new app in one job, so the Hermes host compilers build at most once.
   windows:
     name: Example and new app APKs (Windows)

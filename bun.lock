@@ -133,6 +133,7 @@
       "dependencies": {
         "event-target-shim": "5.0.1",
         "nitro-core": "catalog:",
+        "nitro-ui-web": "workspace:*",
         "web-streams-polyfill": "4.2.0",
       },
       "devDependencies": {

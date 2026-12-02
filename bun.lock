@@ -182,6 +182,7 @@
       "version": "0.3.0",
       "dependencies": {
         "nitro-core": "catalog:",
+        "nitro-ui-web": "workspace:*",
       },
       "devDependencies": {
         "nitro-ui-runtime": "workspace:*",

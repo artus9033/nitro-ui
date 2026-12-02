@@ -252,6 +252,7 @@
         "@react-navigation/routers": "7.6.5",
         "nitro-core": "catalog:",
         "nitro-ui-renderer": "workspace:*",
+        "nitro-ui-web": "workspace:*",
         "react": "19.3.0",
         "sf-symbols-typescript": "2.2.0",
       },

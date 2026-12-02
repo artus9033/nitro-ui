@@ -191,6 +191,7 @@
       "dependencies": {
         "nitro-core": "catalog:",
         "nitro-ui-renderer": "workspace:*",
+        "nitro-ui-web": "workspace:*",
         "react": "19.3.0",
       },
       "devDependencies": {

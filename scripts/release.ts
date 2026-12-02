@@ -94,6 +94,9 @@ for (const { manifest, readme } of packages) {
   packageDocs.push(entry)
 }
 packageDocs.sort()
+for (const { source, manifest } of packages) {
+  if (manifest.scripts?.['build:web'] !== undefined) await run(['bun', 'run', 'build:web'], source)
+}
 const outputDirectory = join(root, '.release')
 await rm(outputDirectory, { recursive: true, force: true })
 await mkdir(outputDirectory, { recursive: true })

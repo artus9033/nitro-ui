@@ -232,6 +232,9 @@
       "dependencies": {
         "nitro-ui-layout": "workspace:*",
       },
+      "devDependencies": {
+        "zod": "4.6.7",
+      },
     },
     "packages/nitro-ui-layout-yoga": {
       "name": "nitro-ui-layout-yoga",

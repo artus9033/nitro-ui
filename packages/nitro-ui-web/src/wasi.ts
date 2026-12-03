@@ -8,7 +8,8 @@ const badFileDescriptor = 8
  * The engines have no files or environment; standard output and error go to the console.
  */
 export function createWasiImports(memory: () => WebAssembly.Memory): WebAssembly.ModuleImports {
-  const decoder = new TextDecoder()
+  // Separate streaming decoders keep a character split across writes to one stream intact.
+  const decoders = new Map([[1, new TextDecoder()], [2, new TextDecoder()]])
   const pending = new Map<number, string>()
 
   function write(fd: number, text: string) {
@@ -24,14 +25,15 @@ export function createWasiImports(memory: () => WebAssembly.Memory): WebAssembly
 
   return {
     fd_write(fd: number, iovs: number, iovsLength: number, writtenPointer: number): number {
-      if (fd !== 1 && fd !== 2) return badFileDescriptor
+      const decoder = decoders.get(fd)
+      if (decoder === undefined) return badFileDescriptor
       const view = new DataView(memory().buffer)
       let written = 0
       for (let index = 0; index < iovsLength; index++) {
         const pointer = view.getUint32(iovs + index * 8, true)
         const length = view.getUint32(iovs + index * 8 + 4, true)
         const bytes = new Uint8Array(memory().buffer, pointer, length)
-        write(fd, decoder.decode(bytes))
+        write(fd, decoder.decode(bytes, { stream: true }))
         written += length
       }
       view.setUint32(writtenPointer, written, true)

@@ -45,6 +45,9 @@ extern "C" {
 
 // Single-threaded WASI builds of libc++abi omit this. The page's only thread never exits,
 // so destructors registered for thread-local objects would never run anyway.
+// TODO: Remove once the LLVM release with https://github.com/llvm/llvm-project/pull/186054 ships in
+// Homebrew's wasi-runtimes. wasi-sdk 32 and newer already carry the fix:
+// https://github.com/WebAssembly/wasi-sdk/issues/610
 int __cxa_thread_atexit(void (*)(void*), void*, void*) {
   return 0;
 }

@@ -1,0 +1,14 @@
+# Sentinel settings for this repository. `/verify` installs the build that
+# .github/workflows/sentinel-verify-build.yml uploads for the pull request's head.
+verify_target:
+  app:
+    bundle_id: com.margelo.NitroUI-Example
+    platform: ios
+    device: iPhone 17
+  build:
+    workflow: sentinel-verify-build.yml
+    artifact: ios-simulator-app
+
+verify:
+  # Upstream's iOS build job takes 20 to 46 minutes on this runner.
+  max_build_wait_minutes: 90

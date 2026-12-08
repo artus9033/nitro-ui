@@ -37,3 +37,9 @@ Swipe a sheet or modal down, or use its Close row, to return.
   pull request touches them.
 - The Text Input screen has a single-line field with the placeholder "Name" that turns what you type to
   upper case, a multiline field with the placeholder "Message", and a field that refuses edits on purpose.
+
+## Checks
+
+- Sheets and modals still open from their Home rows and close again, by swiping down or with their Close
+  row.
+- Tapping a Home row opens the screen of the same title, and the header's back button returns to Home.

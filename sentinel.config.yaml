@@ -8,7 +8,15 @@ verify_target:
   build:
     workflow: sentinel-verify-build.yml
     artifact: ios-simulator-app
+  # Run on every /verify, whatever the pull request changes.
+  checks:
+    - title: Home rows
+      text: "On the Examples tab, the Home screen's first row reads 'Scroll content offsets'."
+    - title: Split placeholder
+      text: "On the Split tab, with no note chosen, the detail side says 'Select a note'."
 
 verify:
   # Upstream's iOS build job takes 20 to 46 minutes on this runner.
   max_build_wait_minutes: 90
+  # Checks written from the pull request; a small app, so a few are enough.
+  max_pr_checks: 5

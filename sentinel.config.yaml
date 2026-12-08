@@ -8,10 +8,16 @@ verify_target:
   build:
     workflow: sentinel-verify-build.yml
     artifact: ios-simulator-app
-  # Run on every /verify, whatever the pull request changes.
+  # Run on every /verify, whatever the pull request changes: a smoke test of the app.
   checks:
-    - title: Home rows
-      text: "On the Examples tab, the Home screen's first row reads 'Scroll content offsets'."
+    - title: App starts on Home
+      text: "The app starts on the Examples tab's Home screen with no red error screen, and its first row reads 'Scroll content offsets'."
+    - title: Three tabs
+      text: "The floating tab bar shows the tabs Examples, Typography and Split, and each opens its own screen."
+    - title: Home row and back
+      text: "On Home, tapping the 'Platform select' row opens the Platform select screen, showing 'Hello from iOS', and the header's back button returns to Home."
+    - title: Modal opens and closes
+      text: "On Home, tapping the 'Modal' row opens a modal with the rows Open another modal, Close, Close all and Replace, and its Close row returns to Home."
     - title: Split placeholder
       text: "On the Split tab, with no note chosen, the detail side says 'Select a note'."
 

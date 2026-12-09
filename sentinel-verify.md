@@ -11,7 +11,9 @@ The app opens on the **Examples** tab. A floating tab bar at the bottom has thre
 - **Examples**: a stack whose first screen, titled **Home**, is a list of grey rows. Tapping a row pushes that
   demo screen; the back button in the header returns to Home.
 - **Typography**: the typography demo on its own, with no header. Its tab shows a red badge with text.
-- **Split**: a split view of notes. With no note chosen the detail side says "Select a note".
+- **Split**: a split view of notes. On an iPhone it is one stack: it opens on the list of notes (River
+  walk, Market list, Trip ideas, Reading notes), a tapped note pushes its screen, and Back returns to
+  the list. The "Select a note" placeholder shows only with two columns, as on an iPad.
 
 The rows on Home, in order: Scroll content offsets, Images, Animations, Typography, Text Input, Linear
 gradients, Shadows, Colors, Appearance, Alpha masks, Native List, Scroll view, Scroll view in a sheet,

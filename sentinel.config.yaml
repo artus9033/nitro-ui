@@ -18,8 +18,8 @@ verify_target:
       text: "On Home, tapping the 'Platform select' row opens the Platform select screen, showing 'Hello from iOS', and the header's back button returns to Home."
     - title: Modal opens and closes
       text: "On Home, tapping the 'Modal' row opens a modal with the rows Open another modal, Close, Close all and Replace, and its Close row returns to Home."
-    - title: Split placeholder
-      text: "On the Split tab, with no note chosen, the detail side says 'Select a note'."
+    - title: Split notes
+      text: "On the Split tab, the list of notes reads River walk, Market list, Trip ideas and Reading notes, and tapping River walk opens a screen titled 'River walk'."
 
 verify:
   # Upstream's iOS build job takes 20 to 46 minutes on this runner.

@@ -23,8 +23,11 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 90
     steps:
+      # The pull request's head, not the merge commit `pull_request` checks out by default: `/verify`
+      # reports against the head SHA, so the app must be built from it.
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           submodules: recursive
           persist-credentials: false
 

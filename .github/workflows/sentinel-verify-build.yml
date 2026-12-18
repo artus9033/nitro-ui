@@ -1,9 +1,11 @@
-# Builds the example app for the iOS simulator on every pull request, for Sentinel's `/verify`.
-# `verify_target.build` in sentinel.config.yaml names this file and the artifact below.
+# Builds the example app for the iOS simulator and the Android emulator on every pull request, for
+# Sentinel's `/verify`. `verify_target.ios.build` and `verify_target.android.build` in
+# sentinel.config.yaml name this file and the artifacts below.
 #
-# Release, so the JS bundle (main.hbc) is inside the app and it runs without a dev server. The
-# artifact holds Payload/NitroUIExample.app: GitHub serves artifacts as a zip, and agent-device
-# installs a zip from a URL only when it is shaped like an .ipa.
+# Release, so the JS bundle is inside the app and it runs without a dev server. The iOS artifact
+# holds Payload/NitroUIExample.app: GitHub serves artifacts as a zip, and agent-device installs a zip
+# from a URL only when it is shaped like an .ipa. The Android artifact holds the .apk, arm64-v8a
+# only: that is what Sentinel's emulators run.
 name: Sentinel verify build
 
 on:
@@ -55,5 +57,62 @@ jobs:
         with:
           name: ios-simulator-app
           path: ${{ runner.temp }}/sentinel/
+          if-no-files-found: error
+          retention-days: 7
+
+  android-emulator:
+    name: Android emulator app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      CC: clang
+      CXX: clang++
+      CMAKE_BUILD_PARALLEL_LEVEL: 2
+    steps:
+      # The pull request's head, as in the iOS job.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          submodules: recursive
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+
+      - name: Install Android build tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-36' 'ndk;29.0.14206865' 'cmake;3.22.1'
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - run: bun install --frozen-lockfile
+
+      - name: Use Google's Maven Central mirror
+        run: bash scripts/android/setup-maven-mirror.sh
+
+      - name: Build the Release arm64 APK
+        working-directory: apps/example
+        run: |
+          bun run nitro-ui android --build-only --release --abi arm64-v8a > "$RUNNER_TEMP/build.log" 2>&1 || { tail -100 "$RUNNER_TEMP/build.log"; exit 1; }
+
+      - name: Stage the APK
+        working-directory: apps/example
+        run: |
+          apk=$(jq -er '.elements | select(length == 1) | .[0].outputFile' .nitro/android/apks/release.json)
+          mkdir -p "$RUNNER_TEMP/sentinel-android"
+          cp "$apk" "$RUNNER_TEMP/sentinel-android/NitroUIExample.apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-emulator-app
+          path: ${{ runner.temp }}/sentinel-android/
           if-no-files-found: error
           retention-days: 7

@@ -1,8 +1,8 @@
 # Verifying changes in the NitroUI example app
 
-The app under test is `apps/example`, built in Release for the iOS simulator by
-`.github/workflows/sentinel-verify-build.yml`. Its JavaScript bundle is inside the app, so it starts without a
-dev server, and it needs no login or test account.
+The app under test is `apps/example`, built in Release for the iOS simulator and the Android
+emulator by `.github/workflows/sentinel-verify-build.yml`. Its JavaScript bundle is inside the app,
+so it starts without a dev server, and it needs no login or test account.
 
 ## Layout
 
@@ -11,14 +11,14 @@ The app opens on the **Examples** tab. A floating tab bar at the bottom has thre
 - **Examples**: a stack whose first screen, titled **Home**, is a list of grey rows. Tapping a row pushes that
   demo screen; the back button in the header returns to Home.
 - **Typography**: the typography demo on its own, with no header. Its tab shows a red badge with text.
-- **Split**: a split view of notes. On an iPhone it is one stack: it opens on the list of notes (River
+- **Split**: a split view of notes. On a phone it is one stack: it opens on the list of notes (River
   walk, Market list, Trip ideas, Reading notes), a tapped note pushes its screen, and Back returns to
-  the list. The "Select a note" placeholder shows only with two columns, as on an iPad.
+  the list. The "Select a note" placeholder shows only with two columns, as on a tablet.
 
 The rows on Home, in order: Scroll content offsets, Images, Animations, Typography, Text Input, Linear
 gradients, Shadows, Colors, Appearance, Alpha masks, Native List, Scroll view, Scroll view in a sheet,
-Platform select, Modal, Nested modal, Sheet options. The rows from Native List down are below the fold on an
-iPhone: scroll the list to reach them. Each row's text is also the title of the screen it opens.
+Platform select, Modal, Nested modal, Sheet options. The rows from Native List down are below the fold on a
+phone: scroll the list to reach them. Each row's text is also the title of the screen it opens.
 
 All of these screens live in `apps/example/src`; `App.tsx` defines the tabs, the rows and where each goes.
 

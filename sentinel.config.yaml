@@ -27,17 +27,16 @@ verify:
   # Checks written from the pull request; a small app, so a few are enough.
   max_pr_checks: 5
 
-user_settings:
-  # Who may start a review or `/verify` here. The id pins each entry to its account, so a renamed
-  # login cannot be taken over (`gh api users/<login> --jq .id`).
-  reviewers:
-    - { login: mrousavy, id: 15199031 }
-    - { login: hannojg, id: 16821682 }
-    - { login: DaveyEke, id: 157598952 }
-    - { login: lauridskern, id: 8788856 }
-    - { login: patrickkabwe, id: 64147010 }
-    - { login: riteshshukla04, id: 75062358 }
-    - { login: kirillzyusko, id: 22820318 }
-    - { login: artus9033, id: 10586109 }
-    - { login: ArekChr, id: 24796318 }
-    - { login: marcinszalski-callstack, id: 264969103 }
+# Who may start a review or `/verify` here. The id pins each entry to its account, so a renamed
+# login cannot be taken over (`gh api users/<login> --jq .id`).
+reviewers:
+  - { login: mrousavy, id: 15199031 }
+  - { login: hannojg, id: 16821682 }
+  - { login: DaveyEke, id: 157598952 }
+  - { login: lauridskern, id: 8788856 }
+  - { login: patrickkabwe, id: 64147010 }
+  - { login: riteshshukla04, id: 75062358 }
+  - { login: kirillzyusko, id: 22820318 }
+  - { login: artus9033, id: 10586109 }
+  - { login: ArekChr, id: 24796318 }
+  - { login: marcinszalski-callstack, id: 264969103 }
